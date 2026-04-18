@@ -26,7 +26,24 @@
       "Bash(pkill -f \"uvicorn main:app\")",
       "Bash(xargs kill *)",
       "Bash(curl -s http://127.0.0.1:8000/api/health)",
-      "Bash(/Users/rmferrer/code/analisis_hospital/backend)"
+      "Bash(/Users/rmferrer/code/analisis_hospital/backend)",
+      "Bash(curl -sS -m 90 https://analisis-hospital-api.onrender.com/api/health)",
+      "Bash(curl -sI -m 30 https://analisis-hospital.onrender.com/)",
+      "Bash(curl -sS -m 30 https://analisis-hospital.onrender.com/api/health)",
+      "Bash(curl -sS -m 30 https://analisis-hospital.onrender.com/)",
+      "Bash(curl -sI -m 30 https://analisis-hospital.onrender.com/assets/index-Cf1BdbCy.js)",
+      "Bash(curl -sI -m 30 https://analisis-hospital.onrender.com/assets/index-B3eLD_eH.css)",
+      "Bash(curl -sS -m 30 https://analisis-hospital.onrender.com/assets/index-Cf1BdbCy.js)",
+      "Bash(curl -sS -m 30 https://analisis-hospital.onrender.com/index.html)",
+      "Bash(curl -sS -m 30 \"https://analisis-hospital.onrender.com/?bust=$\\(date +%s\\)\")",
+      "Bash(curl -sI -m 30 https://analisis-hospital.onrender.com/assets/)",
+      "Bash(curl -sS -m 30 -H \"Cache-Control: no-cache\" \"https://analisis-hospital.onrender.com/?v=2\")",
+      "Bash(curl -sS -m 30 -H \"Cache-Control: no-cache\" \"https://analisis-hospital.onrender.com/?v=3\")",
+      "Bash(curl -sSI -m 30 -H \"Cache-Control: no-cache\" \"https://analisis-hospital.onrender.com/?nocache=$\\(date +%s\\)\")",
+      "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/\")",
+      "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/?nocache=$\\(date +%s\\)\")",
+      "Bash(curl -sS -m 30 \"https://analisis-hospital.onrender.com/?n=$\\(date +%s\\)\")",
+      "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/assets/index-Cf1BdbCy.js\")"
     ]
   }
 }
