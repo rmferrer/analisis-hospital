@@ -1,0 +1,28 @@
+services:
+  # Backend FastAPI. En el plan gratis de Render duerme tras 15 min de
+  # inactividad y hace un cold-start (~30-60s) en la siguiente petición.
+  - type: web
+    name: analisis-hospital-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn --app-dir backend main:app --host 0.0.0.0 --port $PORT
+
+  # Frontend React estático. Render reescribe /api/* al backend para que todo
+  # quede en el mismo dominio visible al usuario (sin CORS).
+  - type: web
+    runtime: static
+    name: analisis-hospital
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://analisis-hospital-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

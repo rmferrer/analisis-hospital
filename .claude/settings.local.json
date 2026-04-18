@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(../venv/bin/python explore.py)",
+      "Bash(../venv/bin/python -c ' *)",
+      "Bash(../venv/bin/python explore.py values)",
+      "Bash(../venv/bin/pytest tests/ -v)",
+      "Bash(../venv/bin/python explore.py problems)",
+      "Bash(../venv/bin/python explore.py code BDS-100045)",
+      "Bash(../venv/bin/python explore.py code ADM-100018)",
+      "Bash(../venv/bin/python -c \"import main; print\\('FastAPI app loaded OK'\\)\")",
+      "Bash(../venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --log-level warning)",
+      "Bash(curl -s http://127.0.0.1:8000/health)",
+      "Bash(curl -s -X POST -F \"file=@/Users/rmferrer/code/analisis_hospital/backend/tests/fixtures/sample_estado_cuenta.pdf\" http://127.0.0.1:8000/upload)",
+      "Bash(/Users/rmferrer/code/analisis_hospital/venv/bin/uvicorn --app-dir /Users/rmferrer/code/analisis_hospital/backend main:app --host 127.0.0.1 --port 8000 --log-level warning)",
+      "Bash(/Users/rmferrer/code/analisis_hospital/venv/bin/python -c ' *)",
+      "Bash(npm --version)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(/Users/rmferrer/code/analisis_hospital/venv/bin/python /Users/rmferrer/code/analisis_hospital/backend/explore.py pages)",
+      "Bash(/Users/rmferrer/code/analisis_hospital/venv/bin/python /Users/rmferrer/code/analisis_hospital/backend/explore.py page 8)",
+      "Bash(/Users/rmferrer/code/analisis_hospital/venv/bin/python /Users/rmferrer/code/analisis_hospital/backend/explore.py page-values 8)",
+      "Bash(../venv/bin/pytest tests/ -q)",
+      "Bash(pkill -f \"uvicorn main:app\")",
+      "Bash(xargs kill *)",
+      "Bash(curl -s http://127.0.0.1:8000/api/health)",
+      "Bash(/Users/rmferrer/code/analisis_hospital/backend)"
+    ]
+  }
+}
