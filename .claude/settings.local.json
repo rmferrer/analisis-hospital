@@ -43,7 +43,9 @@
       "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/\")",
       "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/?nocache=$\\(date +%s\\)\")",
       "Bash(curl -sS -m 30 \"https://analisis-hospital.onrender.com/?n=$\\(date +%s\\)\")",
-      "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/assets/index-Cf1BdbCy.js\")"
+      "Bash(curl -sI -m 30 \"https://analisis-hospital.onrender.com/assets/index-Cf1BdbCy.js\")",
+      "Bash(time curl *)",
+      "Bash(curl -sS -m 30 -o /dev/null -w \"health HTTP %{http_code} · %{time_total}s\\\\n\" https://analisis-hospital-api.onrender.com/api/health)"
     ]
   }
 }

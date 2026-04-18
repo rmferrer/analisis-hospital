@@ -10,10 +10,15 @@ from collections import defaultdict
 from pathlib import Path
 
 from fastapi import APIRouter, FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.gzip import GZipMiddleware
 
 from pdf_extractor import Cargo, extract_cargos
 
 app = FastAPI(title="Analizador de Estados de Cuenta — Hospital Ángeles")
+
+# Comprime respuestas > 1 KB. El JSON de 1253 cargos (~350 KB) baja a
+# ~55 KB gzip — red más rápida y menos presión de memoria en el buffer.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 # En producción (Vercel) frontend y API comparten dominio, por lo que no
 # hace falta CORS. En desarrollo local, Vite proxy-ea /api hacia este server

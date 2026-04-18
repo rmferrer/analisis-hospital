@@ -76,9 +76,18 @@ TIME_RE = re.compile(r"^\d{2}:\d{2}$")
 Y_TOLERANCE = 1.5  # pts: agrupar caracteres del mismo renglón
 
 
+# __slots__ ahorra ~40% RAM vs __dict__ por objeto (1253 cargos × ahorro
+# suma varios MB). No uso `@dataclass(slots=True)` porque Python 3.9 no lo
+# soporta (Render corre 3.11, pero mantengo compatibilidad con entornos 3.9).
 @dataclass
 class Cargo:
     """Un renglón del desglose de cargos."""
+
+    __slots__ = (
+        "fecha", "codigo", "descripcion", "cant", "precio_part",
+        "desc_pct", "precio_cargo", "iva", "importe", "saldo",
+        "hora", "usuario",
+    )
 
     fecha: str
     codigo: str
@@ -292,7 +301,13 @@ def _cargo_from_cols(cols: dict[str, str]) -> Cargo:
 
 
 def extract_cargos(pdf_path: str | Path) -> list[Cargo]:
-    """Extrae todos los cargos del desglose del estado de cuenta."""
+    """Extrae todos los cargos del desglose del estado de cuenta.
+
+    Llamamos `page.flush_cache()` tras cada página para liberar los chars
+    parseados (pdfplumber los cachea agresivamente). Sin esto, en plataformas
+    con poca RAM (p.ej. Render free 512 MB) el acumulado de 43 páginas
+    dispara OOM.
+    """
     pdf_path = Path(pdf_path)
     cargos: list[Cargo] = []
     with pdfplumber.open(pdf_path) as pdf:
@@ -302,6 +317,7 @@ def extract_cargos(pdf_path: str | Path) -> list[Cargo]:
                 cols = _row_to_columns(row)
                 if _is_data_row(cols):
                     cargos.append(_cargo_from_cols(cols))
+            page.flush_cache()
     return cargos
 
 
